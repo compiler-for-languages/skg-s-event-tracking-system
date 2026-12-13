@@ -9,7 +9,7 @@ INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Spandana V',
     'spandana.v@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
     'ADMIN',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
@@ -20,7 +20,7 @@ INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Ananya Rao',
     'ananya.rao@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
     'CUSTOMER',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
@@ -31,7 +31,7 @@ INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Rahul Hegde',
     'rahul.hegde@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
     'CUSTOMER',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
@@ -42,7 +42,7 @@ INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Kavya Kulkarni',
     'kavya.kulkarni@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
     'CUSTOMER',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
