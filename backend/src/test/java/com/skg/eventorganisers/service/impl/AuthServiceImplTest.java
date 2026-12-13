@@ -109,6 +109,7 @@ class AuthServiceImplTest {
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
                 .thenReturn(authentication);
         when(authentication.getPrincipal()).thenReturn(userDetails);
+        when(userDetails.getUsername()).thenReturn("sample@example.com");
         when(userRepository.findByEmail("sample@example.com")).thenReturn(Optional.of(user));
         when(jwtService.generateToken("sample@example.com", "CUSTOMER")).thenReturn("jwt-token");
         when(jwtService.getExpirationMs()).thenReturn(3_600_000L);

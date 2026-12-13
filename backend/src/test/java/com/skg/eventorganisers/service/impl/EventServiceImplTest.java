@@ -106,7 +106,6 @@ class EventServiceImplTest {
         Event existing = event(1L);
         existing.setAvailableSeats(150); // 50 seats already booked
         when(eventRepository.findById(1L)).thenReturn(Optional.of(existing));
-        when(eventRepository.existsByEventCode("TECH-CONF-2026")).thenReturn(true);
         when(eventRepository.save(any(Event.class))).thenAnswer(inv -> inv.getArgument(0));
 
         EventRequestDTO request = eventRequest("TECH-CONF-2026");
@@ -126,7 +125,6 @@ class EventServiceImplTest {
         Event existing = event(1L);
         existing.setAvailableSeats(10); // 190 seats booked
         when(eventRepository.findById(1L)).thenReturn(Optional.of(existing));
-        when(eventRepository.existsByEventCode("TECH-CONF-2026")).thenReturn(true);
 
         EventRequestDTO request = eventRequest("TECH-CONF-2026");
         request.setTotalSeats(100);

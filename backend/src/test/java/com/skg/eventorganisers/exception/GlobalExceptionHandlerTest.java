@@ -29,8 +29,10 @@ class GlobalExceptionHandlerTest {
     }
 
     private ApiResponseDTO bodyOf(MvcResult result) throws Exception {
-        return new com.fasterxml.jackson.databind.ObjectMapper()
-                .readValue(result.getResponse().getContentAsString(), ApiResponseDTO.class);
+        com.fasterxml.jackson.databind.ObjectMapper mapper = com.fasterxml.jackson.databind.json.JsonMapper.builder()
+                .addModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule())
+                .build();
+        return mapper.readValue(result.getResponse().getContentAsString(), ApiResponseDTO.class);
     }
 
     @Test

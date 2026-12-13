@@ -16,6 +16,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.math.BigDecimal;
@@ -36,6 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * for the last tickets of the same event.
  */
 @SpringBootTest
+@ActiveProfiles("test")
 class BookingConcurrencyIntegrationTest {
 
     private static final int SEATS = 5;
