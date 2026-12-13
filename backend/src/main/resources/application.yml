@@ -51,5 +51,5 @@ app:
 
 logging:
   level:
-    com.skg.eventorganisers: INFO
-    org.hibernate.SQL: WARN
+    com.skg.eventorganisers: DEBUG
+    org.hibernate.SQL: DEBUG

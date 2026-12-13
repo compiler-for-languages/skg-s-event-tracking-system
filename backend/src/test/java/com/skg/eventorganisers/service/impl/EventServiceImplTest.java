@@ -214,4 +214,25 @@ class EventServiceImplTest {
         assertThat(results).hasSize(1);
         verify(eventRepository, never()).findAllOrderedByEventDate();
     }
+
+    @Test
+    @DisplayName("All seeded event categories are supported and map cleanly")
+    void seededEventCategoriesMapCleanly() {
+        List<String> seededCategories = List.of(
+                "CONFERENCE", "CONCERT", "THEATRE", "CULTURAL",
+                "SPORTS", "LITERARY", "EXHIBITION", "FOOD", "RELIGIOUS"
+        );
+        List<Event> events = seededCategories.stream().map(cat -> {
+            Event e = event(1L);
+            e.setCategory(EventCategory.valueOf(cat));
+            return e;
+        }).toList();
+        when(eventRepository.findAllOrderedByEventDate()).thenReturn(events);
+
+        List<EventResponseDTO> results = eventService.getAllEvents(false);
+
+        assertThat(results)
+                .extracting(r -> r.getCategory().name())
+                .containsExactlyElementsOf(seededCategories);
+    }
 }

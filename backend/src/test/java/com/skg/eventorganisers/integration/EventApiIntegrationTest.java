@@ -22,11 +22,15 @@ class EventApiIntegrationTest extends AbstractIntegrationTest {
     }
 
     private String eventJson(String code) {
+        return eventJson(code, "CONFERENCE");
+    }
+
+    private String eventJson(String code, String category) {
         return """
                 {"eventCode":"%s","name":"Tech Conference","description":"Annual technology conference",
-                 "venue":"Bengaluru Convention Centre","category":"CONFERENCE","eventDate":"%s",
+                 "venue":"Bengaluru Convention Centre","category":"%s","eventDate":"%s",
                  "ticketPrice":999.00,"totalSeats":200}
-                """.formatted(code, futureDate());
+                """.formatted(code, category, futureDate());
     }
 
     @Test
@@ -142,6 +146,36 @@ class EventApiIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(delete("/api/events/" + eventId)
                         .header("Authorization", bearer(token)))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    @DisplayName("Seeded event categories (CULTURAL, LITERARY, FOOD, RELIGIOUS) are supported")
+    void seededCategoriesAreSupported() throws Exception {
+        createAdmin();
+        createCustomer();
+        String adminToken = login(ADMIN_EMAIL);
+        String customerToken = login(CUSTOMER_EMAIL);
+
+        String[] seededCategories = {"CULTURAL", "LITERARY", "FOOD", "RELIGIOUS"};
+        for (int i = 0; i < seededCategories.length; i++) {
+            mockMvc.perform(post("/api/events")
+                            .header("Authorization", bearer(adminToken))
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(eventJson("SEED-CAT-" + i, seededCategories[i])))
+                    .andExpect(status().isCreated())
+                    .andExpect(jsonPath("$.category").value(seededCategories[i]));
+        }
+
+        mockMvc.perform(get("/api/events")
+                        .header("Authorization", bearer(customerToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(seededCategories.length));
+
+        mockMvc.perform(get("/api/events/search")
+                        .param("category", "CULTURAL")
+                        .header("Authorization", bearer(customerToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
     }
 
     @Test

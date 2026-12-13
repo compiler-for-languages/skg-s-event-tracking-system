@@ -11,5 +11,9 @@ public enum EventCategory {
     THEATRE,
     EXHIBITION,
     SEMINAR,
+    CULTURAL,
+    LITERARY,
+    FOOD,
+    RELIGIOUS,
     OTHER
 }

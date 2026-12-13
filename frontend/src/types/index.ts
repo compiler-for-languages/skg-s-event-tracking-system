@@ -12,6 +12,10 @@ export type EventCategory =
   | 'THEATRE'
   | 'EXHIBITION'
   | 'SEMINAR'
+  | 'CULTURAL'
+  | 'LITERARY'
+  | 'FOOD'
+  | 'RELIGIOUS'
   | 'OTHER';
 
 export const EVENT_CATEGORIES: EventCategory[] = [
@@ -22,6 +26,10 @@ export const EVENT_CATEGORIES: EventCategory[] = [
   'THEATRE',
   'EXHIBITION',
   'SEMINAR',
+  'CULTURAL',
+  'LITERARY',
+  'FOOD',
+  'RELIGIOUS',
   'OTHER',
 ];
 
