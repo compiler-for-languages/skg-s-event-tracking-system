@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * SKG Event Organisers design tokens.
+ * Derived from the Atlassian design reference: dark canvas foundation,
+ * white structural surfaces, blue primary actions, pill buttons and a
+ * layered-micro elevation strategy. See DESIGN_SYSTEM.md at the project root.
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-text text-bodytext antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4688ec;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ---- Buttons: 48px pill actions ------------------------------------- */
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-text text-base
+           transition-opacity duration-150 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand text-white hover:opacity-90;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-white bg-transparent text-white hover:opacity-80;
+  }
+
+  .btn-light {
+    @apply btn border-2 border-hairline bg-white text-faint hover:opacity-80;
+  }
+
+  .btn-danger {
+    @apply btn bg-error text-white hover:opacity-90;
+  }
+
+  .btn-sm {
+    @apply h-11 px-5 text-sm;
+  }
+
+  /* ---- Cards: flat by default, micro elevation on hover ---------------- */
+  .card {
+    @apply rounded-card border border-hairline bg-white text-faint;
+  }
+
+  .card-hover {
+    @apply transition-transform duration-150 hover:scale-[1.02] hover:shadow-overlay;
+  }
+
+  /* ---- Forms ---------------------------------------------------------- */
+  .field-label {
+    @apply mb-1.5 block font-text text-sm font-medium text-faint;
+  }
+
+  .input {
+    @apply h-11 w-full rounded-card border border-hairline bg-white px-4 font-text text-base text-faint
+           placeholder:text-bodytext focus:border-2 focus:border-brand-focus focus:outline-none;
+  }
+
+  .select {
+    @apply input appearance-none bg-white;
+  }
+
+  /* ---- Chips and badges ----------------------------------------------- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-text text-xs font-medium;
+  }
+
+  /* ---- Tables --------------------------------------------------------- */
+  .table-row {
+    @apply border-b border-hairline transition-colors hover:bg-[#F7F9FC];
+  }
+}
