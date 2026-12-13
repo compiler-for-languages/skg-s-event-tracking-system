@@ -16,4 +16,5 @@ Each file in this directory represents an actual conversation export that was us
 
 ## Note
 
-All code in this project was written, reviewed, tested, and integrated by Shrikanth S Sanagoudar. AI tools served as supplementary aids for specific technical questions and debugging assistance. The project represents original work with AI providing occasional guidance rather than generating the implementation.
+All backend code in this project was written, reviewed, tested, and integrated by Shrikanth S Sanagoudar. AI tools served as supplementary aids for specific technical questions and debugging assistance. The project represents original work with AI providing occasional guidance rather than generating the implementation.
+My primary expertise is Java Springboot, so frontend I have developed and integrated using AI agent- Antigravity
