@@ -2,12 +2,15 @@
 backend/target/
 frontend/dist/
 frontend/node_modules/
+frontend/*.tsbuildinfo
 
 # IDE
 .idea/
 *.iml
 .vscode/
 *.swp
+*.suo
+*.user
 
 # Logs
 *.log
@@ -17,10 +20,25 @@ logs/
 .env
 .env.local
 .env.*.local
+.env.production
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # Test / tooling caches
 .backend-cache/
+.cache/
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Vite
+.vite/
+
+# PostgreSQL
+*.db
+*.sqlite
