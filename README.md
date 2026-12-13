@@ -2,13 +2,13 @@
 
 **Enterprise Event Ticket Booking and Management System**
 
-| | |
-|---|---|
-| **Project developer & primary author** | Shrikanth S Sanagoudar |
-| **Backend** | Java 17 · Spring Boot 3.x · Spring Security (JWT) · Spring Data JPA · Hibernate · Flyway · Maven |
-| **Frontend** | React 18 · TypeScript · Vite · Tailwind CSS · React Router · Axios · Zustand · Lucide React |
-| **Database** | PostgreSQL (local) |
-| **API documentation** | Swagger UI / OpenAPI 3 |
+| |                                                                                                    |
+|---|----------------------------------------------------------------------------------------------------|
+| **Project developer & primary author** | Shrikanth S Sanagoudar                                                                             |
+| **Backend** | Java 17 · Spring Boot 3.4.5 · Spring Security (JWT) · Spring Data JPA · Hibernate · Flyway · Maven |
+| **Frontend** | React 18 · TypeScript · Vite · Tailwind CSS · React Router · Axios · Zustand · Lucide React        |
+| **Database** | PostgreSQL (local)                                                                                 |
+| **API documentation** | Swagger UI / OpenAPI 3                                                                             |
 
 ---
 
@@ -366,7 +366,9 @@ Backend connection defaults (override with environment variables):
 | `JWT_EXPIRATION_MS` | `86400000` (24 h) | Token lifetime |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Allowed origins |
 
-Flyway applies `V1__init_schema.sql` automatically on first startup.
+Flyway applies migrations automatically on startup:
+- `V1__init_schema.sql` — creates users, events, bookings tables and indexes
+- `V2__seed_karnataka_data.sql` — seeds Karnataka-based events and sample users
 
 ## 15. Backend execution
 
@@ -377,7 +379,16 @@ mvn spring-boot:run
 # Swagger:  http://localhost:8080/swagger-ui.html
 ```
 
-**Creating the first administrator** — registration always creates CUSTOMER accounts.
+**Sample accounts** — The seed migration creates the following test accounts (password: `Password123!`):
+
+| Email | Role | Name |
+|---|---|---|
+| `spandana.v@skgorganisers.com` | ADMIN | Spandana V |
+| `ananya.rao@skgorganisers.com` | CUSTOMER | Ananya Rao |
+| `rahul.hegde@skgorganisers.com` | CUSTOMER | Rahul Hegde |
+| `kavya.kulkarni@skgorganisers.com` | CUSTOMER | Kavya Kulkarni |
+
+**Creating additional administrators** — registration always creates CUSTOMER accounts.
 Promote an account directly in the database:
 
 ```sql
@@ -431,9 +442,17 @@ search, my bookings, admin dashboard, create/edit event, manage seats).
 
 ## 20. AI usage disclosure
 
-ChatGPT was used occasionally for debugging assistance, troubleshooting and technical
-clarification during development. The implementation, project decisions, architecture,
-integration and verification were handled by me.
+This project was developed by Shrikanth S Sanagoudar with occasional assistance from AI tools for debugging, code review, and technical clarification. All architectural decisions, implementation details, testing strategies, and project organization were made independently.
+
+AI assistance was used for:
+- Debugging specific error messages and stack traces
+- Reviewing code for potential improvements
+- Clarifying technical documentation
+- Suggesting alternative approaches to implementation challenges
+
+All AI-assisted code was reviewed, tested, and integrated by the developer. The project represents original work with AI serving as a supplementary tool rather than a primary author.
+
+See the `prompts/` directory for actual AI conversation exports used during development.
 
 ---
 
