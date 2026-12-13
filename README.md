@@ -379,7 +379,7 @@ mvn spring-boot:run
 # Swagger:  http://localhost:8080/swagger-ui.html
 ```
 
-**Sample accounts** — The seed migration creates the following test accounts (password: `secret`):
+**Sample accounts** — The seed migration creates the following test accounts (password: `password`):
 
 | Email | Role | Name |
 |---|---|---|

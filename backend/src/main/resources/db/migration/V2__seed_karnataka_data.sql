@@ -2,14 +2,14 @@
 -- This migration is repeatable and uses BCrypt password hashes
 
 -- ---------------------------------------------------------------------------
--- SAMPLE USERS (passwords are BCrypt hashes for "secret")
+-- SAMPLE USERS (passwords are BCrypt hashes for "password")
 -- ---------------------------------------------------------------------------
 -- Spandana V - Admin
 INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Spandana V',
     'spandana.v@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG',
     'ADMIN',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
@@ -20,7 +20,7 @@ INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Ananya Rao',
     'ananya.rao@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG',
     'CUSTOMER',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
@@ -31,7 +31,7 @@ INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Rahul Hegde',
     'rahul.hegde@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG',
     'CUSTOMER',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
@@ -42,7 +42,7 @@ INSERT INTO users (full_name, email, password, role, created_at, updated_at)
 VALUES (
     'Kavya Kulkarni',
     'kavya.kulkarni@skgorganisers.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+    '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG',
     'CUSTOMER',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
