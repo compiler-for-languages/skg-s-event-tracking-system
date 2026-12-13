@@ -1,6 +1,6 @@
 import { LayoutDashboard, LogOut, Menu, Search, Ticket, X } from 'lucide-react';
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 import { useToastStore } from '../stores/toastStore';
 import Brand from './Brand';

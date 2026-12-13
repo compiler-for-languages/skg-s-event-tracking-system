@@ -1,4 +1,4 @@
-import { ArrowRight, UserPlus } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Brand from '../components/Brand';

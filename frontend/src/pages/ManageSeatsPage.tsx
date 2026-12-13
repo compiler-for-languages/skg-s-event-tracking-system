@@ -1,7 +1,7 @@
 import { ArrowLeft, Armchair, PlusCircle } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Badge, { bookingStatusTone } from '../components/Badge';
+import Badge, { bookingStatusTone, eventStatusTone } from '../components/Badge';
 import Spinner from '../components/Spinner';
 import { getApiErrorMessage } from '../services/api';
 import eventService from '../services/eventService';

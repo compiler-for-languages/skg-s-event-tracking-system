@@ -1,7 +1,7 @@
 import { Search, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Badge, { eventStatusTone } from '../components/Badge';
+import Badge from '../components/Badge';
 import EmptyState from '../components/EmptyState';
 import EventCard from '../components/EventCard';
 import Spinner from '../components/Spinner';
