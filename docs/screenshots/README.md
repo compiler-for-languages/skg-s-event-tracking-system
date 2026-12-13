@@ -1,7 +1,8 @@
 # Screenshots
 
-Capture screenshots of the running application (after completing the setup in the
-main README) and place them in this folder:
+This directory contains screenshots of the SKG Event Organisers application.
+
+## Screenshots
 
 - `01-login.png` — Login screen
 - `02-register.png` — Registration screen
